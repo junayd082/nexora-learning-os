@@ -505,7 +505,7 @@ export async function getNovaBrief() {
   const first = full.split(/\s+/)[0] ?? '';
   // "Mr. C" stays "Mr. C"; "Alex Rivera" becomes "Alex".
   const name = /^(mr|mrs|ms|mx|dr|prof|sr|sra|srta)\.?$/i.test(first) ? full : first;
-  return { ...(data as Record<string, unknown>), name: name || null, educator: v.isEducator } as unknown;
+  return { ...(data as Record<string, unknown>), name: name || null, educator: v.isEducator, ai: process.env.NOVA_AI_ENABLED === '1' } as unknown;
 }
 
 /** <input type="datetime-local"> gives wall-clock time; the browser sends its UTC offset in minutes. */

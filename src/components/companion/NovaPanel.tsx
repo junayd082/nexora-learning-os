@@ -14,7 +14,7 @@ import { FormArt, type FormId } from './forms';
 import { useLive } from '@/components/live/LiveProvider';
 import { AskTeacherMenu } from '@/components/live/HallPass';
 
-type Msg = { id: number; from: 'nova' | 'me'; text?: string; a?: Answer };
+type Msg = { id: number; from: 'nova' | 'me'; text?: string; a?: Answer; ai?: boolean; pending?: boolean };
 export type PlayKind = 'pet' | 'treat' | 'ball' | 'trick' | 'howl';
 
 /**
@@ -110,7 +110,24 @@ export function NovaPanel({ name, formId = 'nova', brief, loading, isEducator, o
     }
     const a = answer(intent, brief, q, tt, fmtDay, { name, animal: tt(`forms.${formId}.animal`) });
     if (a.play) { play(a.play); return; }
+    if (intent === 'unknown' && brief?.ai) { askAi(q, a); return; }
     setTimeout(() => push({ from: 'nova', a }), 260);
+  }
+
+  /** Questions Nova's rules can't answer go to the AI (server decides what is sent); on any failure the rule answer is shown. */
+  async function askAi(q: string, fallback: Answer) {
+    const id = idRef.current++;
+    setMsgs((list) => [...list, { id, from: 'nova', text: tt('a.aiThinking'), pending: true }]);
+    const settle = (m: Omit<Msg, 'id'>) => setMsgs((list) => list.map((x) => (x.id === id ? { ...m, id } : x)));
+    try {
+      const res = await fetch('/api/nova', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) });
+      const data = await res.json().catch(() => ({}));
+      if (data?.safety) settle({ from: 'nova', text: tt('a.safety') });
+      else if (res.ok && typeof data?.reply === 'string' && data.reply.trim()) settle({ from: 'nova', text: data.reply.trim(), ai: true });
+      else settle({ from: 'nova', a: fallback });
+    } catch {
+      settle({ from: 'nova', a: fallback });
+    }
   }
 
   // The trick and the call are each animal's own (claw snap, hoot, croak, ping, beep…).
@@ -200,7 +217,8 @@ function NovaMsg({ m, onSearch, onNav }: { m: Msg; onSearch: (q: string) => void
   };
   return (
     <div className="nova-bubble space-y-2">
-      {m.text && <p className="whitespace-pre-line">{m.text}</p>}
+      {m.text && <p className={cn('whitespace-pre-line', m.pending && 'text-muted')}>{m.text.replace(/\*\*(.+?)\*\*/g, '$1')}</p>}
+      {m.ai && <p className="text-2xs text-faint">{t('a.aiBadge')}</p>}
       {a?.text && <p className="whitespace-pre-line">{a.text}</p>}
       {a?.steps && <ol className="list-decimal space-y-0.5 pl-5 text-[13px]">{a.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
       {a?.groups?.map((g, gi) => (

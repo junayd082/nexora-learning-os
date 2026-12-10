@@ -1,5 +1,7 @@
 /**
- * Nova's brain: no AI service, no data leaves NEXORA. It reads the class brief
+ * Nova's brain: these rules run in the browser with no AI service. Only when a deployment turns
+ * on NOVA_AI_ENABLED does a question the rules can't answer go to /api/nova (see docs/NOVA_AI.md);
+ * safety messages never do. It reads the class brief
  * (nova_brief RPC — already filtered by the student's own permissions) and answers
  * the questions students actually ask at the start of class.
  */
@@ -16,10 +18,10 @@ export interface BriefClass {
   items: BriefItem[]; due: BriefItem[]; prev_date: string | null; missed: BriefItem[];
   update: { body: string; created_at: string; pinned: boolean } | null; ungraded: number | null;
 }
-export interface Brief { classes: BriefClass[]; name: string | null; educator: boolean }
+export interface Brief { classes: BriefClass[]; name: string | null; educator: boolean; /** AI fallback switched on for this deployment. */ ai?: boolean }
 
 export type Intent =
-  | 'tour' | 'today' | 'do_now' | 'lecture' | 'due' | 'missed' | 'submit' | 'grades' | 'where' | 'apps' | 'join' | 'update'
+  | 'safety' | 'tour' | 'today' | 'do_now' | 'lecture' | 'due' | 'missed' | 'submit' | 'grades' | 'where' | 'apps' | 'join' | 'update'
   | 'ungraded' | 'add_do_now' | 'raise_hand' | 'hall_pass' | 'start_timer' | 'see_hands' | 'see_passes' | 'hello' | 'thanks' | 'who' | 'joke' | 'help'
   | 'play_pet' | 'play_treat' | 'play_ball' | 'play_trick' | 'play_howl' | 'unknown';
 
@@ -34,8 +36,23 @@ type T = (key: string, values?: Record<string, string | number>) => string;
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ\s?]/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** Matched against normalized text (lowercase, no accents, no apostrophes). English and Spanish. */
+export const SAFETY = new RegExp([
+  String.raw`\b(i|im|i m|i am)\b.{0,12}\b(not safe|unsafe|scared to go home|afraid to go home)`,
+  String.raw`\b(dont|don t|do not) (feel )?safe`, String.raw`\bnot safe at (home|school)`,
+  String.raw`\b(kill|hurt|cut|harm) (my ?self|me)\b`, String.raw`\bsuicid`, String.raw`\bself ?harm`,
+  String.raw`\b((want|going) to|wanna) die\b`, String.raw`\bend (it all|my life)`, String.raw`\bno reason to live`,
+  String.raw`\b(he|she|they|someone|my \w+) (hits|hit|beats|beat|touched|touches|hurts|hurt) me\b`,
+  String.raw`\b(abuse|abused|abusing|abusive)\b`, String.raw`\b(being|getting|im|i m) bullied`, String.raw`\bthreaten`,
+  String.raw`\bno (me siento|estoy) (segur|a salvo)`, String.raw`\b(matarme|suicidarme|quiero morir|hacerme dano|lastimarme|cortarme)`,
+  String.raw`\b(me pega|me pegan|me golpea|me toca|abuso|me acosan|me amenaz)`,
+].join('|'));
+
 // Order matters: the first rule that matches wins.
 const RULES: [Intent, RegExp][] = [
+  // Safety first, and decided here, never by an AI service: a student who says they are unsafe
+  // or thinking of self-harm always gets the same caring answer with real resources.
+  ['safety', SAFETY],
   ['tour', /\b(guide me|tour|show me around|how (do i|to) use (this|nexora|the app|the site)|where is everything|get started|guiame|recorrido|como (uso|se usa))/],
   ['play_pet', /\b(pet|pat|cuddle|hug|acaricia|abraz)/],
   ['play_treat', /\b(treat|snack|food|feed|hungry|premio|comida|hambre)/],
@@ -109,6 +126,7 @@ export function answer(intent: Intent, brief: Brief | null, text: string, t: T, 
     case 'play_ball': return { play: 'ball' };
     case 'play_trick': return { play: 'trick' };
     case 'play_howl': return { play: 'howl' };
+    case 'safety': return { text: t('a.safety') };
     case 'who': return { text: t('a.who', { name, animal }) };
     case 'raise_hand': return { text: t('a.raiseHand') };
     case 'hall_pass': return { text: t('a.hallPass') };
