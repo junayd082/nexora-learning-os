@@ -32,6 +32,7 @@ const SCENES: SceneDef[] = [
   { id: 'alive', beats: 2, tone: 'ember', label: '05 · Alive', dur: [5200, 4600] },
   { id: 'students', beats: 2, tone: 'cool', label: '06 · For students', dur: [5200, 4200] },
   { id: 'notes', beats: 3, tone: 'gold', label: '07 · Cornell Notes', dur: [5200, 6200, 5600] },
+  { id: 'nova', beats: 3, tone: 'cool', label: '08 · Nova is learning (pilot)', dur: [5200, 6200, 6800] },
   { id: 'numbers', beats: 1, tone: 'gold', dur: [6200] },
   { id: 'founder', beats: 2, tone: 'ember', mode: 'calm', dur: [4200, 6400] },
   { id: 'onemore', beats: 2, tone: 'violet', mode: 'calm', dur: [3800, 6800] },
@@ -296,6 +297,36 @@ function Scene({ id, b }: { id: string; b: number }) {
               <div key={h as string} className="mt-3"><div className="text-[9px] font-bold uppercase tracking-[.16em] text-[#1e3a8a]">{h}</div>
                 {Array.from({ length: n as number }, (_, i) => <div key={i} className="mt-1.5 h-[5px] rounded bg-slate-200" style={{ width: `${92 - i * 13}%` }} />)}</div>
             ))}
+          </R>
+        </div>
+      );
+    case 'nova':
+      return (
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <R on={on(0)} className="kn-h1 kn-split">Nova is learning. <span className="kn-grad-cool">An AI tutor, in pilot.</span></R>
+            <R on={on(1)} className="kn-lead mt-8">Hints and practice examples, never answers to graded work. It sees today’s lessons and due dates, never a student’s name.</R>
+            <R on={on(1)} delay={300} className="mt-6 flex flex-wrap gap-3">
+              <span className="kn-pill">Hints, not answers</span><span className="kn-pill">No student names sent</span><span className="kn-pill">Salesforce Agentforce</span>
+            </R>
+            <R on={on(2)} className="kn-panel mt-8 p-5">
+              <div className="kn-eyebrow">Safety · decided by rules, never by AI</div>
+              <div className="mt-2 text-[15px] leading-relaxed">“Thank you for telling me. You deserve to be safe. Please tell a trusted adult right now… call or text <b>988</b> any time.”</div>
+            </R>
+            <R on={on(2)} delay={350} className="mt-4 text-sm text-[#8b8780]">Pilot · off until district approval. Also in pilot for teachers: an assistant that turns a roster into an attendance sheet.</R>
+          </div>
+          <R on={on(0)} delay={250} className="kn-panel mx-auto w-[min(440px,88vw)] p-5">
+            <div className="flex items-center gap-3"><span className="h-10 w-10 overflow-hidden rounded-full bg-[#ff7a1a]/15"><FormArt id="nova" pose="sit" mood="happy" /></span>
+              <div><div className="font-semibold">{name('nova')}</div><div className="text-xs text-[#8b8780]">Ask about today, or anything you’re stuck on</div></div></div>
+            <div className="mt-5 ml-auto w-fit rounded-2xl bg-[#ff7a1a]/20 px-4 py-2 text-[15px]">How does polar input work?</div>
+            <div className="mt-3 rounded-2xl bg-white/[0.06] p-4 text-[15px] leading-relaxed" style={{ opacity: on(0) ? 1 : 0, transition: 'opacity .8s ease 1.4s' }}>
+              Type <b>@</b>, the distance, <b>&lt;</b>, then the angle. <b>0°</b> points right. Try <b>@10&lt;90</b>… which way will that line go?
+              <div className="mt-2 text-xs text-[#8b8780]">AI answer · can make mistakes</div>
+            </div>
+            <div className="mt-4 ml-auto w-fit rounded-2xl bg-[#ff7a1a]/20 px-4 py-2 text-[15px]" style={{ opacity: on(1) ? 1 : 0, transition: 'opacity .6s ease .4s' }}>Just give me the answer to #3</div>
+            <div className="mt-3 rounded-2xl bg-white/[0.06] p-4 text-[15px] leading-relaxed" style={{ opacity: on(1) ? 1 : 0, transition: 'opacity .8s ease 1.6s' }}>
+              I can’t give answers to graded work, but here’s a hint: which way does <b>90°</b> point?
+            </div>
           </R>
         </div>
       );

@@ -54,6 +54,11 @@ export const SCRIPT: Record<string, L[]> = {
     'Notes on the right. Questions and keywords on the left. A summary at the bottom. And when a page fills up, it simply continues on the next one.',
     { text: 'Then cover your notes, and quiz yourself. And when you’re done… download it, as Word or PDF.', say: 'Then cover your notes, and quiz yourself. And when you’re done… download it, as Word, or P.D.F.' },
   ],
+  nova: [
+    { text: 'And Nova is learning. When her own rules can’t answer a question… she can now ask an AI tutor, built on Salesforce Agentforce.', say: 'And Nova is learning. When her own rules can’t answer a question… she can now ask an A.I. tutor, built on Salesforce Agentforce.' },
+    'It teaches with hints and practice examples. It never hands over the answer to graded work. And it only sees what Nova already sees, today’s lessons and due dates… never a student’s name.',
+    { text: 'And safety is never left to AI. If a student says they don’t feel safe, Nova answers herself, every time, with a trusted adult and real help. The AI tutor is a pilot… coming to classrooms only with district approval.', say: 'And safety is never left to A.I. If a student says they don’t feel safe, Nova answers herself, every time, with a trusted adult and real help. The A.I. tutor is a pilot… coming to classrooms only with district approval.' },
+  ],
   numbers: [{ text: 'Eight periods. Eleven companions. Two languages. One home, for the whole day. Zero paper hall passes. And every AI question… cites the lesson.', say: 'Eight periods. Eleven companions. Two languages. One home, for the whole day. Zero paper hall passes. And every A.I. question… cites the lesson.' }],
   founder: [
     { text: 'NEXORA wasn’t built in a boardroom. It was built from the classroom outward.', say: 'Nexora wasn’t built in a boardroom. It was built from the classroom, outward.' },

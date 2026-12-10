@@ -46,6 +46,9 @@ export const CURSOR: Record<string, [number, string, boolean?][]> = {
   'summary-2': [[0.2, 'sum-publish', true], [0.52, 'sum-next', true], [0.9, 'focus']],
   'student-0': [[0.5, 'st-missed']], 'student-1': [[0.3, 'st-catch', true], [0.8, 'st-plan']],
   'student-2': [[0.15, 'nova', true], [0.5, 'nova-input'], [0.9, 'nova-answer']],
+  'nova-0': [[0.12, 'nova', true], [0.45, 'nv-q1'], [0.9, 'nv-pilot']],
+  'nova-1': [[0.25, 'nv-a1'], [0.85, 'nv-try']],
+  'nova-2': [[0.2, 'nv-q2'], [0.55, 'nv-a2'], [0.9, 'nv-pilot']],
   'close-0': [], 'close-1': [],
 };
 
@@ -514,6 +517,32 @@ function Student({ b, p }: { b: number; p: number }) {
   );
 }
 
+function NovaTutor({ b, p }: { b: number; p: number }) {
+  const a1 = b > 1 || (b === 1 && p > 0.1) || (b === 0 && p > 0.86);
+  const q2 = b === 2 && p > 0.08;
+  const a2 = b === 2 && p > 0.42;
+  return (
+    <div className="relative h-full">
+      <div className="text-[13px] text-muted">Thursday, 7:46 PM</div><h1 className="display mt-1 text-[32px]">Hi, Sofia.</h1>
+      <div className="mt-4 card p-5 opacity-60"><Eyebrow>Catch up · Period 3</Eyebrow><div className="mt-2 font-semibold">Lecture 2 · Units, Coordinates &amp; Precise Lines</div><div className="text-[12.5px] text-muted">Lesson 2 — Precise lines worksheet · due Friday</div></div>
+      <div data-k="nova" className="absolute bottom-0 right-2 h-[84px] w-[84px]"><FormArt id="nova" pose="sit" mood="happy" /></div>
+      <div className="dm-pop surface-3 absolute bottom-24 right-6 w-[440px] p-4 text-[13px]">
+        <div className="mb-2 flex items-center justify-between"><span className="font-semibold">Nova</span>
+          <span data-k="nv-pilot" className="rounded-full border border-ember/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ember-text">Pilot · off until district approval</span></div>
+        <div data-k="nv-q1" className="ml-auto w-fit rounded-xl bg-ember/20 px-3 py-1.5">{typed('how does polar input work?', b === 0 ? p : 1, 0.2, 0.42)}</div>
+        {b === 0 && p > 0.5 && !a1 && <div className="dm-in mt-2 text-muted"><Loader2 size={12} className="mr-1 inline animate-spin" />Nova is asking the AI tutor…</div>}
+        {a1 && <div data-k="nv-a1" className="dm-in mt-2 rounded-xl bg-white/[0.06] p-3 leading-relaxed">
+          Type <b>@</b>, then the distance, then <b>&lt;</b>, then the angle. <b>0°</b> points right, <b>90°</b> points up.
+          <div data-k="nv-try" className="mt-1.5">Try <b>@10&lt;90</b>. Which way will that line go?</div>
+          <div className="mt-1.5 text-[10.5px] text-faint">AI answer · can make mistakes</div>
+        </div>}
+        {q2 && <div data-k="nv-q2" className="dm-in ml-auto mt-2 w-fit rounded-xl bg-ember/20 px-3 py-1.5">{typed('just give me the answer to #3 on the worksheet', p, 0.08, 0.36)}</div>}
+        {a2 && <div data-k="nv-a2" className="dm-in mt-2 rounded-xl bg-white/[0.06] p-3 leading-relaxed">I can’t give answers to graded work, but here’s a hint: check which way <b>0°</b> points, then measure the angle from there.<div className="mt-1.5 text-[10.5px] text-faint">AI answer · can make mistakes</div></div>}
+      </div>
+    </div>
+  );
+}
+
 // ----------------------------------------------------------------------------------- dispatcher
 export const CHAPTER_VIEW: Record<string, { url: string; nav: string; teacher: boolean; avatar: string; bell?: (b: number, p: number) => number }> = {
   morning: { url: '/home', nav: 'Home', teacher: true, avatar: 'MC' },
@@ -524,6 +553,7 @@ export const CHAPTER_VIEW: Record<string, { url: string; nav: string; teacher: b
   exit: { url: '/checks/exit-ticket-precise-lines', nav: 'Classrooms', teacher: true, avatar: 'MC' },
   summary: { url: '/classes/architecture-design-1/summary/new', nav: 'Classrooms', teacher: true, avatar: 'MC' },
   student: { url: '/home', nav: 'Home', teacher: false, avatar: 'SM' },
+  nova: { url: '/home', nav: 'Home', teacher: false, avatar: 'SM' },
 };
 export function Screen({ c, b, p }: { c: string; b: number; p: number }) {
   switch (c) {
@@ -535,6 +565,7 @@ export function Screen({ c, b, p }: { c: string; b: number; p: number }) {
     case 'exit': return <Exit b={b} p={p} />;
     case 'summary': return <Summary b={b} p={p} />;
     case 'student': return <Student b={b} p={p} />;
+    case 'nova': return <NovaTutor b={b} p={p} />;
     default: return null;
   }
 }

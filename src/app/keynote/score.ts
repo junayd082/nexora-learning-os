@@ -20,6 +20,7 @@ const CHORDS: Record<string, Cue> = {
   alive: { chord: [38, 50, 57, 62, 66, 69], bright: 0.75 },
   students: { chord: [33, 45, 52, 57, 61, 64], bright: 0.6 },
   notes: { chord: [38, 50, 57, 62, 64, 69], bright: 0.55 },       // Dadd9, warm and studious
+  nova: { chord: [33, 45, 52, 57, 61, 66], bright: 0.6 },        // A(add6), curious
   numbers: { chord: [31, 43, 50, 55, 59, 62, 66], bright: 0.8 }, // Gmaj7 lift
   founder: { chord: [35, 47, 54, 59, 62], bright: 0.35 },
   onemore: { chord: [31, 43, 50, 57, 62], bright: 0.3 },
