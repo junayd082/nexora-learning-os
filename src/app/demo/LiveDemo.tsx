@@ -28,6 +28,7 @@ const CHAPTERS: Chapter[] = [
   { id: 'exit', beats: 3, label: 'Period 3 · Exit ticket', clock: 'Thu · 10:08 AM', role: 'Teacher', tone: 'cool', chord: 'engine', dur: [7.5, 8.5, 5.5] },
   { id: 'summary', beats: 3, label: 'After class · Session summary', clock: 'Thu · 12:20 PM', role: 'Teacher', tone: 'violet', chord: 'loop', dur: [7, 9.5, 7.5] },
   { id: 'student', beats: 3, label: 'That evening · Student view', clock: 'Thu · 7:40 PM', role: 'Student', tone: 'cool', chord: 'students', dur: [5, 6.5, 7.5] },
+  { id: 'nova', beats: 3, label: 'That evening · Nova AI tutor (pilot)', clock: 'Thu · 7:46 PM', role: 'Student', tone: 'cool', chord: 'nova', dur: [12, 10, 9] },
   { id: 'close', beats: 2, label: 'NEXORA', tone: 'ember', mode: 'converge', chord: 'close', dur: [8, 7] },
 ];
 const W = 1280, H = 760 + 34;

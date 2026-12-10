@@ -56,6 +56,11 @@ export const DEMO_SCRIPT: Record<string, L[]> = {
     'Instead, Home tells her exactly what she missed in period three. The session summary is waiting, with the key ideas, and a four-step catch-up plan: read, open the lecture, try the Do Now, finish the worksheet.',
     'She asks the assistant, what’s due? It knows: the worksheet, on Friday. And today’s Do Now is still open, right there on her Home. She’s back on track… before first period.',
   ],
+  nova: [
+    { text: 'Then Sofia asks something Nova’s own rules can’t answer: how does polar input work? In the pilot, Nova hands that question to an AI tutor, built on Salesforce Agentforce, with today’s lesson titles… but never Sofia’s name.', say: 'Then Sofia asks something Nova’s own rules can’t answer: how does polar input work? In the pilot, Nova hands that question to an A.I. tutor, built on Salesforce Agentforce, with today’s lesson titles… but never Sofia’s name.' },
+    { text: 'The tutor teaches; it doesn’t tell. Type @, the distance, <, then the angle, and zero degrees points right. Then it gives her a practice line to try… and asks which way it will go.', say: 'The tutor teaches. It doesn’t tell. Type the at sign, the distance, the angle bracket, then the angle… and zero degrees points right. Then it gives her a practice line to try… and asks which way it will go.' },
+    { text: 'And when she asks for the worksheet answer, it won’t give it. Hints, yes. Answers to graded work, never. This AI tutor is a pilot, and it stays off until the district approves it.', say: 'And when she asks for the worksheet answer, it won’t give it. Hints, yes. Answers to graded work, never. This A.I. tutor is a pilot… and it stays off until the district approves it.' },
+  ],
   close: [
     'That was one class period. A lesson planned, a Do Now written and checked, a live room, notes, an Exit ticket, a summary, and a student caught up. Every tool, in one place. Built by a teacher… for teachers.',
     { text: 'This is NEXORA. And now… let’s open it live.', say: 'This is Nexora. And now… let’s open it, live.' },

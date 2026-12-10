@@ -834,6 +834,9 @@ const es: Messages = {
       plan: 'Plan de hoy', ungraded: 'Trabajos sin calificar', add_do_now: 'Agregar el Haz ahora de hoy',
     },
     a: {
+      safety: 'Gracias por decírmelo. Mereces estar a salvo. Por favor, díselo ahora mismo a un adulto de confianza, como tu maestro o el consejero escolar. Si estás en peligro, llama al 911. Si piensas en hacerte daño o te sientes sin esperanza, llama o envía un mensaje al 988 a cualquier hora. Si no te sientes a salvo en casa, llama o escribe a Childhelp al 1-800-422-4453.',
+      aiThinking: 'Pensando…',
+      aiBadge: 'Respuesta de IA · puede equivocarse',
       teacherTools: 'Usa los botones Manos, Pases y Temporizador arriba en este panel.',
       hallPass: 'Usa “Pregúntale al maestro” arriba en este panel y elige “Pedir un pase”.',
       raiseHand: '¿Necesitas a tu maestro? Toca “Levantar la mano” arriba en este panel y lo verá enseguida.',

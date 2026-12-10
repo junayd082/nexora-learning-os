@@ -832,6 +832,9 @@ const en = {
       plan: "Today's plan", ungraded: 'Ungraded work', add_do_now: "Add today's Do Now",
     },
     a: {
+      safety: 'Thank you for telling me. You deserve to be safe. Please tell a trusted adult right now, like your teacher or the school counselor. If you are in danger, call 911. If you are thinking about hurting yourself or feel hopeless, call or text 988 any time. If you don’t feel safe at home, call or text Childhelp at 1-800-422-4453.',
+      aiThinking: 'Thinking…',
+      aiBadge: 'AI answer · can make mistakes',
       teacherTools: 'Use the Hands, Passes and Timer buttons at the top of this panel.',
       hallPass: 'Use “Ask your teacher” at the top of this panel and choose “Request a pass”.',
       raiseHand: 'Need your teacher? Tap “Raise hand” at the top of this panel and they’ll see it right away.',
