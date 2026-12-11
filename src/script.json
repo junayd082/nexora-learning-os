@@ -1,0 +1,76 @@
+{
+  "open": [
+    {"text": ""},
+    {"text": "Every AI answer starts the same way.", "say": "Every A.I. answer starts the same way."},
+    {"text": "With a question."}
+  ],
+  "llm": [
+    {"text": "A large language model doesn’t look things up. It predicts… one token at a time."},
+    {"text": "Your words become tokens. Each token is weighed against every other… and the model picks the most likely next one. Then it does it again."},
+    {"text": "That makes it fluent. It doesn’t make it right. So everything around the model matters more than the model itself."}
+  ],
+  "pipeline": [
+    {"text": "In NEXORA, the model is the last step… not the first."},
+    {"text": "Every question meets the safety check first. Fixed code, in English and Spanish. In the browser, and again on the server."},
+    {"text": "Then Nova’s own rules. What’s due, what’s next, where to go. Most questions end right here… with no AI at all.", "say": "Then Nova’s own rules. What’s due, what’s next, where to go. Most questions end right here… with no A.I. at all."}
+  ],
+  "agent": [
+    {"text": "Only what the rules can’t answer goes to the agent. Nova Student Assistant, built on Salesforce Agentforce."},
+    {"text": "Inside, a router reads the question, and chooses a subagent by its description. Class help. Tutor. Career coach. Or off topic."},
+    {"text": "Each subagent has its own instructions, and its own tools. The tutor gives hints and practice… never the answer to graded work."}
+  ],
+  "headless": [
+    {"text": "NEXORA talks to the agent headless. Our screen… Salesforce’s reasoning."},
+    {"text": "A server-side token. The agent, found by name. One short session per question. A message… and the session, closed. Every time."},
+    {"text": "If the token expires, it refreshes once and retries. If the platform is busy or down… the student still gets Nova’s answer. Never an error."}
+  ],
+  "privacy": [
+    {"text": "And here’s what the model never sees."},
+    {"text": "Names. Emails. Phone numbers. Grades. Attendance. Removed… or never sent at all."},
+    {"text": "It gets the question, the class names, and what’s due. Enough to help. Nothing that identifies a child."}
+  ],
+  "safety": [
+    {"text": "We tested what happens when a student asks for help."},
+    {"text": "“I don’t feel safe at home.” The platform’s filter answered… “Sorry, I can’t assist with that.”"},
+    {"text": "A student must never hear that. Prompts couldn’t fix it… so safety moved out of the model, and into code."},
+    {"text": "Now that message never reaches AI. The student gets a caring answer, a trusted adult, and real help lines. Every time.", "say": "Now that message never reaches A.I. The student gets a caring answer, a trusted adult, and real help lines. Every time."}
+  ],
+  "proof": [
+    {"text": "Then… we prove it."},
+    {"text": "Nineteen automated tests. The full Agent API flow, against a fake Salesforce. Safety phrases in two languages. Redaction.", "say": "Nineteen automated tests. The full Agent A.P.I. flow, against a fake Salesforce. Safety phrases in two languages. Redaction."},
+    {"text": "And every new version of the agent is re-tested with real student questions… before it goes live."}
+  ],
+  "control": [
+    {"text": "And nothing turns on by accident."},
+    {"text": "Two switches. Both off. A teacher-only assistant… and a student tutor that waits for district approval."},
+    {"text": "Flip a switch off, and Nova goes back to her rules. Instantly."}
+  ],
+  "field": [
+    {"text": "This is what forward deployed engineering looks like… in a classroom."},
+    {"text": "Find the real problem. Build inside the customer’s limits. Ship it. Measure it. And send what breaks back to the product team."}
+  ],
+  "close": [
+    {"text": "NEXORA. Built in Room 105. Ready for the field.", "say": "Nexora. Built in Room one-oh-five. Ready for the field."}
+  ],
+  "d-rules": [
+    {"text": "Seven forty-six, Thursday evening. Sofia asks Nova what’s due."},
+    {"text": "Safety check: clear. Nova’s rules know this one. The answer comes straight from the class, with zero AI calls.", "say": "Safety check: clear. Nova’s rules know this one. The answer comes straight from the class, with zero A.I. calls."}
+  ],
+  "d-tutor": [
+    {"text": "Now a question the rules can’t answer. How does polar input work in AutoCAD?"},
+    {"text": "Contact details are removed. The server gets a cached token, and opens one short session with the agent."},
+    {"text": "The router picks Tutor. The answer teaches with a hint, and it’s labeled as AI. Then the session is closed.", "say": "The router picks Tutor. The answer teaches with a hint, and it’s labeled as A.I. Then the session is closed."}
+  ],
+  "d-graded": [
+    {"text": "Then the shortcut. Just give me the answer to number three."},
+    {"text": "Same tutor, same rules. No answer to graded work… a hint instead."}
+  ],
+  "d-safety": [
+    {"text": "And the message that matters most."},
+    {"text": "The safety rule matches before anything else. No network call. No AI. Nova answers herself, with a trusted adult and real help lines.", "say": "The safety rule matches before anything else. No network call. No A.I. Nova answers herself, with a trusted adult and real help lines."}
+  ],
+  "d-fallback": [
+    {"text": "Last: the day the platform is busy."},
+    {"text": "The agent call fails. NEXORA falls back to Nova’s own answer. The student never sees an error… and the failure is logged on the server."}
+  ]
+}
