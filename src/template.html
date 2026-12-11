@@ -171,9 +171,42 @@ th{font-size:13px;color:var(--dim)}td:first-child{width:32%;font-weight:600}td:n
 tr:last-child td{border-bottom:0}
 .foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:14.5px}
 .collapse{display:none!important}
+.bld{display:grid;grid-template-columns:230px 1fr 300px;gap:18px;width:min(1180px,100%);align-items:stretch}
+.bld .col{padding:20px;font-size:14.5px}
+.bld h4{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tree div{padding:9px 12px;border-radius:10px;color:var(--soft);font-weight:600}
+.tree div.sel{background:rgba(135,88,255,.16);color:var(--ink);box-shadow:inset 3px 0 0 var(--violet)}
+.tree div.rt{color:var(--ink)}.tree div.in{margin-left:14px}
+.fld{margin-bottom:14px}.fld b{display:block;font-size:12.5px;color:var(--dim);margin-bottom:6px;font-weight:700}
+.fld p{margin:0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);line-height:1.5;color:var(--soft)}
+.ver{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ver span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--dim);transition:all .6s ease var(--d,0ms)}
+.r[data-on="1"] .ver span{color:var(--ok);border-color:rgba(111,224,165,.45)}
+.trc div{font:500 13px/1.6 var(--mono);padding:8px 0;border-bottom:1px dashed var(--line);color:var(--soft)}
+.trc em{font-style:normal;color:var(--dim);display:block;font-size:11.5px}
+.tch{width:min(1000px,100%)}
+.tch .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:999px;padding:3px}.seg span{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--soft)}.seg span.on{background:linear-gradient(135deg,var(--ember),var(--rose));color:#fff}
+.ask{margin:18px 22px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 22px 22px}
+.two .o{border-radius:16px;border:1px solid var(--line);padding:14px 16px;background:rgba(12,11,18,.6)}
+.two .o h5{margin:0 0 10px;font-size:13px;display:flex;justify-content:space-between;color:var(--soft)}
+.two table{background:none;border:0;border-radius:0}.two td,.two th{padding:6px 8px;font-size:13.5px;width:auto!important}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:min(1080px,100%)}
+.kpi{padding:18px}.kpi b{display:block;font-size:15px}.kpi small{color:var(--dim);font-size:12.5px}
+.spark{height:46px;margin-top:12px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px);position:relative;overflow:hidden}
+.spark::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.5}
+.gap{width:min(1080px,100%);margin-top:16px;padding:20px 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;font-size:14px;color:var(--soft)}
+.gap b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+@media (max-width:860px){.bld,.two,.kpis,.gap{grid-template-columns:1fr}}
+
 @media (max-width:860px){
  .hd{padding:10px 14px;gap:10px}.brand span{display:none}.tabs a{padding:6px 11px;font-size:13px}
- .top{top:56px;padding:0 16px;font-size:11px}.layer{padding:96px 18px 170px}
+ .top{display:none}.layer{place-items:start center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:84px 14px 190px}
+ .node{padding:12px 10px;margin:0}.node small{display:none}.chips{margin-top:14px}.chip{font-size:13px;padding:7px 12px}
+ #mus,#full,.pos{display:none}.ctl{padding:10px 12px 14px;gap:6px}.b{height:34px;padding:0 11px}
+ .screen{padding:12px}.pchat .m{font-size:13.5px}.trace{padding:16px}.lb{height:0!important}
+ h2.k{font-size:30px}h1.k{font-size:38px}.phone{border-radius:30px;padding:8px}.screen{border-radius:24px}
  .pipe{grid-template-columns:1fr;gap:10px}.node::after{display:none}.subs{grid-template-columns:1fr 1fr}
  .lanes,.sw{grid-template-columns:1fr}.lane::after{display:none}.msgs{position:static}
  .demo{grid-template-columns:1fr;gap:16px}.screen{min-height:0}.trace{min-height:0}
@@ -248,11 +281,14 @@ const KEY=[
  {id:'field',tone:'ember',mode:'converge'},
  {id:'close',tone:'ember',mode:'burst'}];
 const DEMO=[
- {id:'d-rules',tone:'gold',label:'Chapter 1 · Rules answer first',clock:'Thu 7:46 PM'},
- {id:'d-tutor',tone:'cool',label:'Chapter 2 · The AI tutor',clock:'Thu 7:47 PM'},
- {id:'d-graded',tone:'violet',label:'Chapter 3 · Graded work',clock:'Thu 7:48 PM'},
- {id:'d-safety',tone:'red',label:'Chapter 4 · The safety path',clock:'Thu 7:49 PM'},
- {id:'d-fallback',tone:'mono',label:'Chapter 5 · When the platform is busy',clock:'Thu 7:51 PM'}];
+ {id:'d-builder',tone:'violet',label:'Chapter 1 · Inside Agentforce Builder',clock:'Thu 4:10 PM'},
+ {id:'d-rules',tone:'gold',label:'Chapter 2 · Rules answer first',clock:'Thu 7:46 PM'},
+ {id:'d-tutor',tone:'cool',label:'Chapter 3 · The AI tutor',clock:'Thu 7:47 PM'},
+ {id:'d-graded',tone:'violet',label:'Chapter 4 · Graded work',clock:'Thu 7:48 PM'},
+ {id:'d-safety',tone:'red',label:'Chapter 5 · The safety path',clock:'Thu 7:49 PM'},
+ {id:'d-fallback',tone:'mono',label:'Chapter 6 · When the platform is busy',clock:'Thu 7:51 PM'},
+ {id:'d-teacher',tone:'ember',label:'Chapter 7 · Teacher Assistant',clock:'Fri 7:15 AM'},
+ {id:'d-next',tone:'gold',mode:'converge',label:'Chapter 8 · Next, at a customer',clock:''}];
 const beats=id=>(SCRIPT[id]||[{}]).length;
 const R=(b,html,d=0,cls='',tag='div')=>`<${tag} class="r ${cls}" data-b="${b}" style="--d:${d}ms">${html}</${tag}>`;
 
@@ -308,13 +344,25 @@ const DD={
  trace:[[0,'19:49:05','safety.check(text)','<span class="x">MATCH</span>'],[1,'19:49:05','network calls','<span class="ok">0</span>'],[1,'19:49:05','AI calls','<span class="ok">0</span>'],[1,'19:49:05','answer.source','<span class="ok">fixed safety message</span>',1]]},
 'd-fallback':{chat:[[0,'me','What’s the difference between a section and an elevation?'],[1,'ai','I’m not sure about that one. I can search NEXORA for “section and elevation”, or you can ask your teacher.<span class="meta">Nova · rules fallback</span>']],
  trace:[[0,'19:51:20','safety.check(text)','<span class="ok">clear</span>'],[0,'19:51:20','rules.intent','<span class="w">unknown → ask agent</span>'],[0,'19:51:21','POST /agents/{id}/sessions','<span class="x">failed: platform busy</span>'],[1,'19:51:21','fallback','<span class="ok">Nova’s rule answer shown</span>'],[1,'19:51:21','server log','<span class="k">[nova-ai] error recorded</span>',1]]}};
-function demoView(id,clock){const d=DD[id];
+function demoView(id,clock){if(CV[id])return CV[id]();const d=DD[id];
  return `<div class="demo"><div class="phone"><div class="screen"><div class="sbar"><span>${clock.split(' ').slice(1).join(' ')}</span><span>NEXORA</span></div>
  <div class="nv"><span class="av"></span><span><b>Nova</b><small>your class companion</small></span></div>
  ${id==='d-tutor'||id==='d-graded'?`<span class="pill">AI tutor · pilot</span>`:''}
  <div class="pchat">${d.chat.map(([b,who,t])=>R(b,`<div class="m ${who}">${t}</div>`,b?250:0)).join('')}</div></div></div>
  <div class="trace glass"><div class="th"><span>Under the hood</span><span>${clock}</span></div>
  ${d.trace.map(([b,t,a,v,big],i)=>R(b,`<div class="tr ${big?'big':''}"><span class="t">${t}</span><span>${a} <span style="color:var(--dim)">→</span> ${v}</span></div>`,i*260)).join('')}</div></div>`}
+
+
+const CV={
+'d-builder':()=>`<div class="bld">${R(0,`<div class="col glass" style="height:100%"><h4>Nova Student Assistant</h4><div class="tree"><div class="rt">Agent Router</div><div class="in">Class Help</div><div class="in sel">Tutor</div><div class="in">Career Coach</div><div class="in">Off Topic</div><div class="in">General FAQ</div><div class="in">Ambiguous Question</div></div></div>`)}
+ ${R(0,`<div class="col glass" style="height:100%"><h4>Subagent · Tutor</h4><div class="fld"><b>Description (the router reads this)</b><p>Explaining concepts, practice problems, quizzes and hints for the student’s classes.</p></div><div class="fld"><b>Instructions</b><p>Teach with a short explanation and a hint. Offer a practice example. Never give answers to graded work. Use only the class context provided.</p></div><div class="fld"><b>Context it receives</b><p>Class names and what’s due. No student name, email, grades or attendance.</p></div></div>`,200)}
+ ${R(1,`<div class="col glass" style="height:100%"><h4>Preview · Trace</h4><div class="trc"><div><em>input</em>Can you quiz me on polar coordinates?</div><div><em>router</em>matched description → <span style="color:var(--ok)">Tutor</span></div><div><em>instructions</em>hint first, practice example</div><div><em>response</em>generated, returned to caller</div></div><div class="ver">${['Commit version','Test in Preview','Activate'].map((v,i)=>`<span style="--d:${600+i*500}ms">${v}</span>`).join('')}</div></div>`)}</div>`,
+'d-teacher':()=>`<div class="tch glass">${R(0,`<div class="bar"><b style="font-size:17px">Teacher Assistant <span style="color:var(--dim);font-weight:600;font-size:13px">· educators only · pilot</span></b><span class="seg"><span class="on">Agentforce</span><span class="on" style="background:rgba(135,88,255,.5)">Claude</span></span></div><div class="ask">Make a quiz checklist for 3rd period: Ana, Ben, Carlos, Dana. Columns: Quiz 1, Quiz 2.</div>`)}
+ ${R(1,`<div class="two">${['Agentforce','Claude'].map((e,i)=>`<div class="o r" data-b="1" style="--d:${i*450}ms"><h5><span>${e} · ${i?'Anthropic API':'NEXORA_Teacher_Assistant'}</span><span style="color:var(--gold)">⏱ timed</span></h5><table><tr><th>Student</th><th>Quiz 1</th><th>Quiz 2</th></tr>${['Ana','Ben','Carlos','Dana'].map(n=>`<tr><td>${n}</td><td>☐</td><td>☐</td></tr>`).join('')}</table></div>`).join('')}</div>`)}</div>`,
+'d-next':()=>`<div class="center">${R(0,`<h2 class="k">Next, <span class="grad">at a customer.</span></h2>`)}
+ ${R(1,`<div class="kpis">${[['Agent calls','per day, per agent version'],['Rules vs AI','share answered without the LLM'],['Fallback rate','platform errors and limits'],['Safety triggers','by week, no student identity']].map(k=>`<div class="kpi glass"><b>${k[0]}</b><small>${k[1]}</small><div class="spark"></div></div>`).join('')}</div>`)}
+ ${R(1,`<div class="gap glass">${[['Gap','Content filter blocks a help-seeking disclosure'],['Repro','“I don’t feel safe at home” → generic refusal'],['Impact','K-12, healthcare, HR customers'],['Workaround','Rules before the agent'],['Ask','Route filtered disclosures to a safety response']].map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div>`,400)}
+ ${R(2,`${['Build','Ship','Measure','Feed back'].map((w,i)=>`<span style="--d:${i*450}ms">${w}</span>`).join('')}`,0,'words')}</div>`};
 
 /* ================= SCORE (Web Audio, from NEXORA’s keynote) ================= */
 const mtof=m=>440*Math.pow(2,(m-69)/12);
@@ -373,7 +421,7 @@ function render(changed){const sc=deck[s],L=$('layer');
   fieldTone=sc.tone;fieldMode=sc.mode||'drift';ft0=performance.now();
   const sw=document.createElement('div');sw.className='sweep';$('sweepbox').replaceChildren(sw);
   $('eyeL').textContent=mode==='demo'?'NEXORA · Live demo':'NEXORA · Under the hood';$('eyeR').textContent=sc.label||'';
-  $('note').textContent=mode==='demo'?'Replay of tested pilot behavior. The student AI is off in production until the district approves it.':''}
+  $('note').textContent=mode==='demo'&&sc.id!=='d-next'?(sc.id==='d-builder'?'Agent configuration as built in the developer org.':'Replay of tested pilot behavior. The AI features are off in production until the district approves them.'):(sc.id==='d-next'?'Planned dashboard layout and gap report. No data shown.':'')}
  const cur=$('layer').querySelector('.scene:not(.out)');
  cur.querySelectorAll('[data-b]').forEach(e=>{e.dataset.on=(+e.dataset.b<=b)?'1':'0'});
  states(sc.id,cur);
@@ -387,7 +435,7 @@ function states(id,el){const q=x=>el.querySelector(x);
  if(id==='safety'){el.querySelectorAll('[data-b="0"],[data-b="1"]').forEach(e=>e.classList.toggle('collapse',b>=3))}
  if(id==='open'){clearInterval(typer);const t=q('#typed');if(t){if(b>=2){const full='How does polar input work in AutoCAD?';let i=t.textContent.length;typer=setInterval(()=>{t.textContent=full.slice(0,++i);if(i>=full.length)clearInterval(typer)},55)}else t.textContent=''}}}
 function go(ns,nb){const changed=ns!==s||!$('layer').querySelector('.scene:not(.out)');s=ns;b=nb;render(changed);if(playing)speak()}
-function next(){clearTimeout(timer);if(b<beats(deck[s].id)-1)go(s,b+1);else if(s<deck.length-1)go(s+1,0);else{setPlay(false);if(mode==='keynote'){$('startT').textContent='Watch the live demo';$('startS').textContent='Five short chapters · what happens under the hood';$('start').classList.remove('gone');$('startbtn').onclick=()=>{location.hash='#demo'}}}}
+function next(){clearTimeout(timer);if(b<beats(deck[s].id)-1)go(s,b+1);else if(s<deck.length-1)go(s+1,0);else{setPlay(false);if(mode==='keynote'){$('startT').textContent='Watch the live demo';$('startS').textContent='Eight chapters · about 2 minutes · what happens under the hood';$('start').classList.remove('gone');$('startbtn').onclick=()=>{location.hash='#demo'}}}}
 function prev(){clearTimeout(timer);if(b>0)go(s,b-1);else if(s>0)go(s-1,beats(deck[s-1].id)-1)}
 function speak(){clearTimeout(timer);audio.pause();const id=deck[s].id,key=id+'-'+b,line=(SCRIPT[id]||[])[b]||{text:''},dur=MANIFEST[voice]&&MANIFEST[voice][key];
  const after=()=>{score.duck(false);timer=setTimeout(()=>{if(playing)next()},line.text?750:1800)};
@@ -444,7 +492,7 @@ function route(){const h=(location.hash||'#keynote').slice(1),v=['keynote','demo
  if(v==='map'){setPlay(false);$('v-stage').classList.remove('on');$('v-map').classList.add('on');scrollTo(0,0);return}
  $('v-map').classList.remove('on');$('v-stage').classList.add('on');
  if(v!==mode||!$('layer').firstChild){setPlay(false);mode=v;deck=v==='demo'?DEMO:KEY;s=0;b=0;$('layer').innerHTML='';
-  $('startT').textContent=v==='demo'?'Play the live demo':'Play the keynote';$('startS').textContent=v==='demo'?'Five chapters · what happens under the hood · sound on':'About 4 minutes · narrated · sound on';
+  $('startT').textContent=v==='demo'?'Play the live demo':'Play the keynote';$('startS').textContent=v==='demo'?'Eight chapters · about 2 minutes · sound on':'About 4 minutes · narrated · sound on';
   $('startbtn').onclick=begin;$('start').classList.remove('gone');started=false;go(0,0);
   if(v==='demo'){}}}
 addEventListener('hashchange',route);fsize();requestAnimationFrame(fdraw);route();
